@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e13">
+<title>Часы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&family=Caveat:wght@700&family=Marck+Script&family=Pacifico&family=Lobster&family=Amatic+SC:wght@700&family=Press+Start+2P&family=Rubik+Mono+One&family=Bad+Script&family=Ruslan+Display&family=Underdog&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0e13;--card:#1a1d26;--card2:#262a37;--tx:#f2f4f8;--mu:#8b92a5;--ac:#5b9dff;--f:Rubik,system-ui,sans-serif;--k:1;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:transform .15s var(--e),background .25s,opacity .25s}
+button:active{transform:scale(.93)}
+button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#app{max-width:520px;height:100dvh;margin:auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px}
+h1{font-size:28px;font-weight:600;transition:opacity .2s,transform .3s var(--e)}
+.ib{width:44px;height:44px;border-radius:50%;background:var(--card);font-size:20px}
+#views{position:relative;flex:1;overflow:hidden}
+.view{position:absolute;inset:0;overflow:auto;padding:8px 20px 100px;transition:transform .5s var(--e),opacity .4s}
+.dg{font-family:var(--f);font-variant-numeric:tabular-nums;line-height:1.15}
+nav{position:relative;display:flex;margin:0 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-radius:28px;padding:6px}
+.ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);background:var(--card2);border-radius:22px;transition:transform .5s var(--e)}
+nav button{flex:1;position:relative;padding:9px 0;border-radius:22px;color:var(--mu);font-size:12px;display:grid;gap:2px;justify-items:center}
+nav button b{font-size:22px;font-weight:400;transition:transform .4s var(--e)}
+nav button.on{color:var(--tx)}nav button.on b{transform:scale(1.18)}
+.al{background:var(--card);border-radius:26px;padding:16px 20px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;animation:in .5s var(--e) both;transition:opacity .3s}
+.al.off{opacity:.55}.al .dg{font-size:calc(var(--k)*44px)}
+.al small{color:var(--mu);display:block;margin-top:2px}
+.sw{width:56px;height:32px;border-radius:16px;background:var(--card2);position:relative;transition:background .3s;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .35s var(--e)}
+.sw.on{background:var(--ac)}.sw.on::after{transform:translateX(24px)}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.fab{position:absolute;right:20px;bottom:20px;z-index:2;width:62px;height:62px;border-radius:50%;background:var(--ac);color:#fff;font-size:32px;box-shadow:0 8px 24px #0006;transition:transform .4s var(--e)}
+.em{color:var(--mu);text-align:center;margin:60px 10px;line-height:1.5}
+#sw{text-align:center}
+#swd{margin:36px 0 28px;font-size:calc(var(--k)*min(72px,17vw))}
+#swd small{font-size:.5em;opacity:.7}
+.row{display:flex;justify-content:center;gap:12px;margin-bottom:24px}
+.bt{min-width:92px;height:64px;border-radius:32px;background:var(--card2);font-size:18px;padding:0 14px}
+.bt.p{background:var(--ac);color:#fff}.bt.r{background:#ff5b6b;color:#fff}
+.lap{display:flex;justify-content:space-between;padding:12px 8px;border-bottom:1px solid var(--card2);font-variant-numeric:tabular-nums}
+.lap:first-child{animation:in .4s var(--e) both}
+.lap.best{color:#4cd98a}.lap.worst{color:#ff6b6b}
+.wr{position:relative;display:flex;justify-content:center;gap:8px;margin:20px 0}
+.wr::before{content:"";position:absolute;left:12px;right:12px;top:56px;height:56px;background:var(--card);border-radius:18px}
+.wc{position:relative;z-index:1}
+.wh{width:92px;height:168px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.wh::-webkit-scrollbar{display:none}
+.wh i{display:block;height:56px}
+.wh b{display:block;height:56px;line-height:56px;text-align:center;font-family:var(--f);font-size:calc(var(--k)*34px);font-weight:400;scroll-snap-align:center;scroll-snap-stop:always;opacity:.35;transition:opacity .2s,transform .25s var(--e)}
+.wh b.sel{opacity:1;transform:scale(1.15)}
+.wc u{display:block;text-align:center;color:var(--mu);font-size:13px;text-decoration:none;margin-top:6px}
+#tr{display:none;text-align:center}
+#v2.run #tr{display:block;animation:in .5s var(--e)}#v2.run #ts{display:none}
+.ringw{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:20px auto 30px}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringw circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ringw .bg{stroke:var(--card2)}.ringw .fg{stroke:var(--ac);stroke-dasharray:565.5}
+.ringw .c{position:absolute;inset:0;display:grid;place-content:center;gap:4px}
+.ringw .dg{font-size:calc(var(--k)*min(54px,13vw))}.ringw span{font-size:14px;color:var(--mu)}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.ch{padding:9px 14px;border-radius:18px;background:var(--card2);font-size:14px}
+.ch.on{background:var(--ac);color:#fff}
+.shd{position:fixed;inset:0;z-index:5;background:#0009;opacity:0;pointer-events:none;transition:opacity .35s;display:flex;align-items:flex-end;justify-content:center}
+.shd.on{opacity:1;pointer-events:auto}
+.sh{width:100%;max-width:520px;max-height:88dvh;overflow:auto;background:var(--card);border-radius:30px 30px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .5s var(--e)}
+.shd.on .sh{transform:none}
+.sh h2{margin-bottom:14px;font-size:20px}
+.sh h3{margin:20px 0 10px;color:var(--mu);font-size:14px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fc{background:var(--card2);border-radius:18px;padding:12px 4px;text-align:center;border:2px solid transparent;transition:border-color .25s,transform .15s}
+.fc.on{border-color:var(--ac)}.fc div{height:40px;display:grid;place-items:center}.fc small{color:var(--mu);font-size:12px}
+.dots{display:flex;gap:12px}.dot{width:38px;height:38px;border-radius:50%;border:3px solid transparent}.dot.on{border-color:#fff}
+input{width:100%;background:var(--card2);border:0;border-radius:18px;color:var(--tx);padding:14px 16px;font:inherit;outline:none;color-scheme:dark}
+input[type=time]{font-size:44px;text-align:center;margin-bottom:12px}
+.acts{display:flex;gap:10px;margin-top:22px}.acts .bt{flex:1;min-width:0;height:54px;font-size:16px}
+#rg{position:fixed;inset:0;z-index:9;display:grid;place-content:center;gap:12px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--ac) 45%,#000),#05060a 70%);opacity:0;pointer-events:none;transition:opacity .4s}
+#rg.on{opacity:1;pointer-events:auto}
+.bell{font-size:84px;animation:shake 1s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-16deg)}60%{transform:rotate(10deg)}80%{transform:rotate(-6deg)}}
+#rg h2{font-size:30px}#rg p{color:#ffffffb0}#rc{font-size:calc(var(--k)*56px)}
+#rg .acts{justify-content:center;margin-top:26px}#rg .bt{flex:0 1 150px}
+#toast{position:fixed;left:50%;bottom:110px;z-index:7;transform:translate(-50%,20px);background:#2d3142;padding:12px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.4s var(--e)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1>Будильник</h1><button class="ib" id="gear" aria-label="Настройки">⚙</button></header>
+<main id="views">
+<section class="view" id="v0"><div id="alist"></div></section>
+<section class="view" id="v1"><div id="sw"><div class="dg" id="swd"></div><div class="row"><button class="bt" id="sw1">Круг</button><button class="bt p" id="sw2">Старт</button></div><div id="laps"></div></div></section>
+<section class="view" id="v2">
+<div id="ts"><div class="wr"><div class="wc"><div class="wh" id="w0"></div><u>ч</u></div><div class="wc"><div class="wh" id="w1"></div><u>мин</u></div><div class="wc"><div class="wh" id="w2"></div><u>сек</u></div></div>
+<div class="chs" id="pre" style="justify-content:center"><button class="ch" data-s="60">1 мин</button><button class="ch" data-s="300">5 мин</button><button class="ch" data-s="600">10 мин</button><button class="ch" data-s="1800">30 мин</button><button class="ch" data-s="3600">1 час</button></div>
+<div class="row" style="margin-top:30px"><button class="bt p" id="tst" style="min-width:160px">Старт</button></div></div>
+<div id="tr"><div class="ringw"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="rf" cx="100" cy="100" r="90"/></svg><div class="c"><div class="dg" id="trd"></div><span id="tre"></span></div></div>
+<div class="row"><button class="bt" id="tcn">Отмена</button><button class="bt p" id="tpl">Пауза</button><button class="bt" id="tad">+1 мин</button></div></div>
+</section>
+<button class="fab" id="fab" aria-label="Добавить будильник">+</button>
+</main>
+<nav><div class="ind"></div><button class="on"><b>⏰</b>Будильник</button><button><b>⏱</b>Секундомер</button><button><b>⏳</b>Таймер</button></nav>
+</div>
+
+<div class="shd" id="ea"><div class="sh"><h2 id="eh">Новый будильник</h2><input type="time" id="at" value="07:00"><input type="text" id="all" placeholder="Название, например «Вставай, лентяй»" maxlength="30"><h3>Повтор</h3><div class="chs" id="dys"></div><div class="acts"><button class="bt" id="ad">Удалить</button><button class="bt" id="ax">Отмена</button><button class="bt p" id="as">Готово</button></div></div></div>
+
+<div class="shd" id="st"><div class="sh"><h2>Настройки</h2><h3>Шрифт цифр</h3><div class="grid" id="fgr"></div><h3>Мелодия</h3><div class="chs" id="sg"></div><h3>Цвет</h3><div class="dots" id="dt"></div><h3>Уведомления в фоне</h3><button class="ch" id="nb"></button></div></div>
+
+<div id="rg"><div class="bell">🔔</div><h2 id="rt"></h2><p id="rs"></p><div class="dg" id="rc"></div><div class="acts"><button class="bt" id="sn">Ещё 5 мин</button><button class="bt p" id="rx">Стоп</button></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],p=n=>String(n).padStart(2,'0'),pick=a=>a[Math.random()*a.length|0];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D={font:0,ac:0,snd:0,alarms:[],sw:{run:0,base:0,t0:0,laps:[]},tm:{on:0,run:0,total:0,end:0,left:0},pv:[0,5,0],snz:null};
+let S;try{S={...D,...JSON.parse(localStorage.getItem('clk'))}}catch(e){S={...D}}
+const save=()=>{try{localStorage.setItem('clk',JSON.stringify(S))}catch(e){}};
+const F=[['Rubik','Обычный',1],['Caveat','Почерк',1.15],['Marck Script','Каллиграф',1],['Pacifico','Пляжный',.95],['Lobster','Лобстер',1.05],['Amatic SC','Карандаш',1.35],['Press Start 2P','Пиксели',.55],['Rubik Mono One','Бульдозер',.7],['Bad Script','Почерк врача',1],['Ruslan Display','Старина',1],['Underdog','Мультяшка',.95],['Comfortaa','Пухляш',.95]];
+const COL=['#5b9dff','#ff7a59','#3ddc97','#c084fc','#ffc83d'];
+const DN=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],ORD=[1,2,3,4,5,6,0];
+const FUN=['Время вышло! Можно выдыхать','Динь-динь! Всё готово','Таймер говорит: хватит ждать','Пельмени сами себя не достанут 🥟','Ну всё, ты свободен 🎉'];
+
+/* звуки: всё синтезируется, без файлов */
+let AC;const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+function tone(f,t,d,v=.2,type='sine'){const c=ac(),o=c.createOscillator(),g=c.createGain(),T=c.currentTime+t;o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(v,T+.02);g.gain.exponentialRampToValueAtTime(.001,T+d);o.start(T);o.stop(T+d+.05)}
+const SND=[
+{n:'Колокольчик',p:()=>[880,1318,1760].forEach((f,i)=>{tone(f,i*.18,1.4,.18);tone(f*2,i*.18,.8,.04)})},
+{n:'Капли',p:()=>[784,659,988,523].forEach((f,i)=>tone(f,i*.22,.7,.2))},
+{n:'Утро',p:()=>[523,659,784,1047,784,659].forEach((f,i)=>tone(f,i*.15,.9,.16,'triangle'))},
+{n:'Мягкий гонг',p:()=>{tone(220,0,2.5,.3);tone(440,0,2,.1);tone(660,.02,1.5,.05)}}];
+const click=()=>{try{tone(1300,0,.04,.04)}catch(e){}};
+
+/* фон: тихий звук + MediaSession = плашка в шторке, пока что-то запущено */
+let KA;function ka(on){if(!KA){const n=80000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);KA=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));KA.loop=true}on?KA.play().catch(()=>{}):KA.pause()}
+let N,kaOn=0,lastS='',lastN=0;
+async function notify(t,b,tag,q){try{if(Notification.permission!=='granted')return;const o={body:b,tag,silent:!!q,renotify:!q,requireInteraction:!q},r=await navigator.serviceWorker?.getRegistration();if(r)await r.showNotification(t,o);else{N&&N.close();N=new Notification(t,o)}}catch(x){}}
+async function closeN(){try{N&&N.close();const r=await navigator.serviceWorker?.getRegistration();(await r?.getNotifications({tag:'run'}))?.forEach(n=>n.close())}catch(x){}}
+function perm(){try{if(Notification.permission==='default')Notification.requestPermission().then(nb)}catch(e){}}
+const tog=()=>{if(S.tm.on)tmToggle();else if(S.sw.run||S.sw.base)swToggle();setTimeout(()=>KA&&KA.play().catch(()=>{}),60)};
+['play','pause'].forEach(a=>{try{navigator.mediaSession.setActionHandler(a,tog)}catch(e){}});
+function sync(now,e){const L=[];
+if(S.tm.on)L.push('⏳ Таймер '+(S.tm.run?tf(S.tm.end-now)+' · до '+clock(S.tm.end):'на паузе '+tf(S.tm.left)));
+if(S.sw.run||S.sw.base)L.push('⏱ Секундомер '+hms(e)+(S.sw.run?'':' · пауза'));
+const a=L.length>0,s=L.join('\n');
+if(a!==!!kaOn){kaOn=a;ka(a);if(!a){closeN();try{navigator.mediaSession.metadata=null}catch(x){}document.title='Часы';lastS=''}}
+if(a&&s!==lastS){lastS=s;document.title=L[0];
+try{navigator.mediaSession.metadata=new MediaMetadata({title:L[0],artist:L[1]||'Часы'});navigator.mediaSession.playbackState='playing'}catch(x){}
+if(document.hidden&&now-lastN>15e3){lastN=now;notify('Часы',s,'run',1)}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lastN=0;else closeN()});
+addEventListener('pointerdown',e=>{ac();if(kaOn&&KA&&KA.paused)KA.play().catch(()=>{});if(e.target.closest('button,.al'))click()},{passive:true});
+
+/* форматы */
+const hms=ms=>{const h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;return(h?h+':':'')+p(m)+':'+p(s)};
+const cs=ms=>p(Math.floor(ms/10)%100),pl=ms=>hms(ms)+'.'+cs(ms),tf=ms=>hms(Math.ceil(Math.max(0,ms)/1e3)*1e3);
+const clock=t=>new Date(t).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'});
+const eta=ts=>{const M=Math.max(1,Math.ceil((ts-Date.now())/6e4)),h=Math.floor(M/60);return'Сработает через '+(h?h+' ч ':'')+M%60+' мин'};
+let tt;function toast(x){const t=$('#toast');t.textContent=x;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+const sh=(id,o)=>$('#'+id).classList.toggle('on',!!o);
+$$('.shd').forEach(s=>s.onclick=e=>{if(e.target===s)s.classList.remove('on')});
+
+/* вкладки */
+const T=['Будильник','Секундомер','Таймер'];
+function go(i){$$('.view').forEach((v,j)=>{v.style.transform=`translateX(${(j-i)*100}%)`;v.style.opacity=j==i?1:0;v.style.pointerEvents=j==i?'auto':'none'});
+$$('nav button').forEach((b,j)=>b.classList.toggle('on',j==i));$('.ind').style.transform=`translateX(${i*100}%)`;
+const h=$('h1');h.style.opacity=0;h.style.transform='translateY(-6px)';setTimeout(()=>{h.textContent=T[i];h.style.opacity=1;h.style.transform=''},150);
+$('#fab').style.transform=i?'scale(0)':'';if(i==2&&!S.tm.on)setWheels()}
+$$('nav button').forEach((b,i)=>b.onclick=()=>go(i));
+
+/* шрифты, цвета, настройки */
+function setFont(){const f=F[S.font],r=document.documentElement.style;r.setProperty('--f',`'${f[0]}',Rubik,system-ui,sans-serif`);r.setProperty('--k',f[2])}
+const setAc=()=>document.documentElement.style.setProperty('--ac',COL[S.ac]);
+const mark=(c,b)=>[...c.children].forEach(x=>x.classList.toggle('on',x===b));
+function nb(){const n=$('#nb');if(!('Notification' in window)){n.textContent='Браузер не поддерживает';return}const g=Notification.permission;n.textContent=g=='granted'?'✓ Включены':g=='denied'?'Заблокированы в настройках браузера':'Включить уведомления'}
+function buildSettings(){
+$('#fgr').innerHTML=F.map((f,i)=>`<button class="fc ${i==S.font?'on':''}" data-i="${i}"><div style="font-family:'${f[0]}',Rubik;font-size:${24*f[2]}px">12:34</div><small>${f[1]}</small></button>`).join('');
+$('#sg').innerHTML=SND.map((s,i)=>`<button class="ch ${i==S.snd?'on':''}" data-i="${i}">▶ ${s.n}</button>`).join('');
+$('#dt').innerHTML=COL.map((c,i)=>`<button class="dot ${i==S.ac?'on':''}" data-i="${i}" style="background:${c}" aria-label="Цвет ${i+1}"></button>`).join('');nb()}
+$('#fgr').onclick=e=>{const b=e.target.closest('.fc');if(b){S.font=+b.dataset.i;setFont();save();mark($('#fgr'),b)}};
+$('#sg').onclick=e=>{const b=e.target.closest('.ch');if(b){S.snd=+b.dataset.i;save();mark($('#sg'),b);SND[S.snd].p()}};
+$('#dt').onclick=e=>{const b=e.target.closest('.dot');if(b){S.ac=+b.dataset.i;setAc();save();mark($('#dt'),b)}};
+$('#nb').onclick=perm;$('#gear').onclick=()=>sh('st',1);
+
+/* будильники */
+function nextOf(a){const [h,m]=a.t.split(':').map(Number);for(let i=0;i<8;i++){const d=new Date();d.setDate(d.getDate()+i);d.setHours(h,m,0,0);if(d>Date.now()&&(!a.d.length||a.d.includes(d.getDay())))return+d}}
+function drawAl(){const A=S.alarms.slice().sort((a,b)=>a.t<b.t?-1:1);
+$('#alist').innerHTML=A.length?A.map((a,i)=>`<div class="al ${a.on?'':'off'}" data-id="${a.id}" style="animation-delay:${i*50}ms"><div><div class="dg">${a.t}</div><small>${esc(a.l||'Будильник')}, ${a.d.length?(a.d.length==7?'каждый день':ORD.filter(d=>a.d.includes(d)).map(d=>DN[d]).join(' ')):'один раз'}</small></div><div class="sw ${a.on?'on':''}"></div></div>`).join(''):'<p class="em">Будильников пока нет.<br>Нажми «+», и я разбужу тебя вовремя</p>'}
+let eid=null;
+ORD.forEach(d=>$('#dys').insertAdjacentHTML('beforeend',`<button class="ch" data-d="${d}">${DN[d]}</button>`));
+$('#dys').onclick=e=>e.target.dataset.d&&e.target.classList.toggle('on');
+function openAl(id){eid=id;const a=S.alarms.find(x=>x.id==id);$('#eh').textContent=a?'Изменить будильник':'Новый будильник';$('#at').value=a?a.t:'07:00';$('#all').value=a?a.l:'';$$('#dys button').forEach(b=>b.classList.toggle('on',!!a&&a.d.includes(+b.dataset.d)));$('#ad').style.display=a?'':'none';sh('ea',1)}
+$('#fab').onclick=()=>openAl(null);
+$('#as').onclick=()=>{const t=$('#at').value;if(!t)return toast('Выбери время');let a=S.alarms.find(x=>x.id==eid);if(!a){a={id:Date.now()};S.alarms.push(a)}Object.assign(a,{t,l:$('#all').value.trim(),d:$$('#dys .on').map(b=>+b.dataset.d),on:1});a.nx=nextOf(a);save();drawAl();sh('ea');toast(eta(a.nx))};
+$('#ad').onclick=()=>{S.alarms=S.alarms.filter(x=>x.id!=eid);save();drawAl();sh('ea')};
+$('#ax').onclick=()=>sh('ea');
+$('#alist').onclick=e=>{const c=e.target.closest('.al');if(!c)return;const a=S.alarms.find(x=>x.id==c.dataset.id),w=e.target.closest('.sw');if(w){a.on=a.on?0:1;a.nx=a.on?nextOf(a):0;c.classList.toggle('off',!a.on);w.classList.toggle('on',!!a.on);save();if(a.on)toast(eta(a.nx))}else openAl(a.id)};
+
+/* звонок */
+let rt,curL='';
+function ring(title,sub,snz){$('#rt').textContent=title;$('#rs').textContent=sub;$('#sn').style.display=snz?'':'none';curL=snz?sub:'';$('#rg').classList.add('on');
+clearInterval(rt);const go=()=>{try{SND[S.snd].p()}catch(e){}navigator.vibrate&&navigator.vibrate([400,200,400])};go();rt=setInterval(go,3000);
+if(document.hidden)notify(title,sub,'ring')}
+function stopRing(){clearInterval(rt);$('#rg').classList.remove('on');navigator.vibrate&&navigator.vibrate(0)}
+$('#rx').onclick=stopRing;
+$('#sn').onclick=()=>{S.snz={at:Date.now()+3e5,l:curL};save();stopRing();toast('Отложено на 5 минут')};
+
+/* секундомер */
+function swUI(){const w=S.sw,b=$('#sw2');$('#sw1').textContent=w.run?'Круг':'Сброс';$('#sw1').style.visibility=(w.run||w.base)?'visible':'hidden';
+b.textContent=w.run?'Пауза':(w.base?'Дальше':'Старт');b.className='bt '+(w.run?'r':'p');
+const L=w.laps.map((t,i)=>t-(w.laps[i-1]||0)),mn=Math.min(...L),mx=Math.max(...L);
+$('#laps').innerHTML=L.map((d,i)=>`<div class="lap ${L.length>2?(d==mn?'best':d==mx?'worst':''):''}"><span>Круг ${i+1}</span><span>${pl(d)}</span><span>${pl(w.laps[i])}</span></div>`).reverse().join('')}
+function swToggle(){const w=S.sw,n=Date.now();if(w.run){w.base+=n-w.t0;w.run=0}else{w.t0=n;w.run=1;perm()}save();swUI()}
+$('#sw2').onclick=swToggle;
+$('#sw1').onclick=()=>{const w=S.sw;if(w.run)w.laps.push(w.base+Date.now()-w.t0);else S.sw={run:0,base:0,t0:0,laps:[]};save();swUI()};
+
+/* таймер */
+const W=[23,59,59].map((max,i)=>{const el=$('#w'+i);el.innerHTML='<i></i>'+Array.from({length:max+1},(_,k)=>'<b>'+p(k)+'</b>').join('')+'<i></i>';const bs=el.querySelectorAll('b');let cur=-1;
+el.onscroll=()=>{const k=Math.max(0,Math.min(max,Math.round(el.scrollTop/56)));if(k!==cur){bs[cur]&&bs[cur].classList.remove('sel');bs[k].classList.add('sel');if(cur>=0&&AC)click();cur=k}};
+el.val=()=>Math.max(0,Math.min(max,Math.round(el.scrollTop/56)));el.set=v=>{el.scrollTop=v*56;el.onscroll()};return el});
+const setWheels=()=>requestAnimationFrame(()=>W.forEach((w,i)=>w.set(S.pv[i])));
+$('#pre').onclick=e=>{const s=+e.target.dataset.s;if(s)[Math.floor(s/3600),Math.floor(s%3600/60),s%60].forEach((v,i)=>W[i].set(v))};
+function view(){const t=S.tm;$('#v2').classList.toggle('run',!!t.on);$('#tpl').textContent=t.run?'Пауза':'Дальше';if(!t.on)setTimeout(setWheels,30)}
+$('#tst').onclick=()=>{const v=W.map(w=>w.val()),total=((v[0]*60+v[1])*60+v[2])*1e3;if(!total)return toast('Сначала выбери время');S.pv=v;S.tm={on:1,run:1,total,end:Date.now()+total,left:total};perm();save();view()};
+function tmToggle(){const t=S.tm,n=Date.now();if(t.run){t.left=t.end-n;t.run=0}else{t.end=n+t.left;t.run=1}save();view()}
+$('#tpl').onclick=tmToggle;
+$('#tcn').onclick=()=>{S.tm.on=0;S.tm.run=0;save();view()};
+$('#tad').onclick=()=>{const t=S.tm;t.total+=6e4;if(t.run)t.end+=6e4;else t.left+=6e4;save()};
+
+/* главный цикл: считаем по меткам времени, поэтому в фоне ничего не уплывает */
+function tick(){const now=Date.now(),w=S.sw,t=S.tm,e=w.base+(w.run?now-w.t0:0);
+$('#swd').innerHTML=hms(e)+'<small>.'+cs(e)+'</small>';
+if(t.on){const left=Math.max(0,t.run?t.end-now:t.left);$('#trd').textContent=tf(left);$('#rf').style.strokeDashoffset=565.5*(1-left/t.total);$('#tre').textContent=t.run?'до '+clock(t.end):'пауза';
+if(t.run&&left<=0){t.on=0;t.run=0;save();view();ring('Таймер',pick(FUN))}}
+S.alarms.forEach(a=>{if(a.on&&a.nx&&now>=a.nx){if(now-a.nx<6e5)ring('Будильник',a.l||a.t,1);if(a.d.length)a.nx=nextOf(a);else{a.on=0;a.nx=0}save();drawAl()}});
+if(S.snz&&now>=S.snz.at){const l=S.snz.l;S.snz=null;save();ring('Будильник',l||'Пора вставать!',1)}
+if($('#rg').classList.contains('on'))$('#rc').textContent=clock(now);
+sync(now,e)}
+
+setFont();setAc();buildSettings();drawAl();swUI();view();go(0);setInterval(tick,40);tick();
+try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>
